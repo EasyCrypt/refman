@@ -221,6 +221,13 @@ weakest precondition of the random assignment.</p>
 <p>This weakest precondition is defined with respect to an event <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">E</span></code>,
 which can be provided explicitly. When $E$ is not
 specified, it is inferred from the current postcondition.</p>
+<p>When no event is given and the postcondition <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">Q</span></code> does not mention
+the sampled variable, <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="kr">rnd</span></code> instead requires <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">Q</span></code> to hold after the
+preceding statements, with the same bound, together with
+<code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">mu</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="n">predT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">%</span><span class="n">r</span></code>. Unless the bound is <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="mi">1</span><span class="o">%</span><span class="n">r</span></code>, it also emits the
+goal <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="kr">hoare</span><span class="p">[</span><span class="n">s</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">==&gt;</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">mu</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="n">predT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">%</span><span class="n">r</span><span class="p">]</span></code>, where <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">s</span></code> are the
+preceding statements: the runs that end in <code class="code highlight easycrypt docutils literal highlight-easycrypt"><span class="n">Q</span></code> with a
+sub-distribution would otherwise not be counted.</p>
 </dd>
 </dl>
 
